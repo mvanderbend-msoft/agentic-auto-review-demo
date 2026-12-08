@@ -15,6 +15,7 @@ permissions:
   copilot-requests: write
 
 engine: copilot
+model: claude-sonnet-5
 
 tools:
   github:
