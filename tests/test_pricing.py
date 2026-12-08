@@ -18,3 +18,8 @@ def test_apply_discount():
 def test_apply_discount_rejects_invalid_percent():
     with pytest.raises(ValueError):
         apply_discount(100, 120)
+
+
+def test_apply_discount_zero_percent():
+    assert apply_discount(80, 0) == 80.0
+
