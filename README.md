@@ -23,6 +23,7 @@ PR opened / updated
 | --- | --- |
 | Agent has write access | The agent is read-only. Writes go through safe outputs and one custom safe-output job (`auto-merge`). |
 | Agent says "merge" but left comments | The `auto-merge` job counts inline review comments in the agent output and refuses to merge if there are any. |
+| PR merges before the review is posted | The `auto-merge` job has `needs: safe_outputs`, so the review is always posted first. |
 | Auto-merge merges without CI | A ruleset on `main` requires the `test` check, so GitHub waits for CI before merging. |
 | Bot review blocks or approves | Reviews are `COMMENT` only. The bot never approves; the merge gate is CI plus the review result. |
 | New commits after auto-merge was enabled | Every push re-runs the review. Findings switch auto-merge off again. |

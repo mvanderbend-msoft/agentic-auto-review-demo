@@ -34,6 +34,7 @@ safe-outputs:
         decision "merge" = the review has zero findings, turn auto-merge on.
         decision "hold"  = there are findings, keep auto-merge off.
       runs-on: ubuntu-latest
+      needs: safe_outputs   # post the review first, then decide the merge
       output: "Auto-merge decision applied."
       permissions:
         contents: write
@@ -95,6 +96,8 @@ Do not invent problems. When in doubt, it is not a finding.
 ## 3. Report
 - **Findings:** add one inline review comment per finding with
   `create_pull_request_review_comment` (file, line, what is wrong, how to fix).
+  Only use a line that is an added (+) line in the diff, numbered as in the new file;
+  for anything else, put the finding in the review summary instead.
   Then submit a review with `submit_pull_request_review` (event `COMMENT`)
   that summarizes the findings in a few lines.
   Then call `auto_merge` with decision `hold`.
