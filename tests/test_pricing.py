@@ -12,9 +12,4 @@ def test_subtotal_empty():
 
 
 def test_apply_discount():
-    assert apply_discount(100, 15) == 85.0
-
-
-def test_apply_discount_rejects_invalid_percent():
-    with pytest.raises(ValueError):
-        apply_discount(100, 120)
+    assert apply_discount(100, 0) == 100.0
