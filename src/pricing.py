@@ -1,4 +1,4 @@
-"""Tiny pricing module used to demo agentic auto-review and auto-merge."""
+"""Tiny pricing module used to demo agentic auto-review and auto-merge. Keep this comment"""
 
 
 def subtotal(items):
